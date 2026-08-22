@@ -1,84 +1,453 @@
-export default function Calendario() {
-  const dias = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
-  
-  const posts = {
-    3: { titulo: "Dicas de IA", status: "publicado" },
-    7: { titulo: "Marketing Digital", status: "agendado" },
-    12: { titulo: "Redes Sociais", status: "rascunho" },
-    15: { titulo: "Tendências 2025", status: "agendado" },
-    20: { titulo: "ChatGPT no trabalho", status: "publicado" },
-    25: { titulo: "Conteúdo viral", status: "rascunho" },
-  };
+"use client";
 
-  const cores = {
-    publicado: "bg-green-100 text-green-700 border-green-200",
-    agendado: "bg-yellow-100 text-yellow-700 border-yellow-200",
-    rascunho: "bg-gray-100 text-gray-600 border-gray-200",
-  };
+import {
+  CalendarDays,
+  Sparkles,
+  Camera,
+  BriefcaseBusiness,
+  Music2,
+  Plus,
+  Clock,
+  CheckCircle2,
+  Circle,
+} from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+
+const posts = [
+  {
+    date: "06/04",
+    platform: "LinkedIn",
+    type: "Autoridade",
+    hook: "O erro que cometi ao escalar meu primeiro pipeline de dados",
+    visual: "Foto profissional ou gráfico de evolução",
+    status: "Gerado",
+    statusColor: "#00FF9F",
+  },
+  {
+    date: "08/04",
+    platform: "Instagram",
+    type: "Educativo",
+    hook: "3 ferramentas que economizam 5h na sua semana",
+    visual: "Carrossel dinâmico",
+    status: "Pendente",
+    statusColor: "#FFB800",
+  },
+  {
+    date: "10/04",
+    platform: "TikTok",
+    type: "Conexão",
+    hook: "Como é a rotina de um profissional de dados em dia de release",
+    visual: "Vídeo curto",
+    status: "Criar",
+    statusColor: "#FF4D6D",
+  },
+];
+
+export default function CalendarioPage() {
   return (
-    <div className="flex flex-col gap-6">
+    <div
+      className="min-h-screen"
+      style={{
+        background:
+          "linear-gradient(160deg, #0D1B2A 0%, #0a1520 60%, #0D1B2A 100%)",
+      }}
+    >
+      {/* Grid de fundo */}
+      <div
+        className="fixed inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(0,212,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.5) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+        }}
+      />
 
-      {/* Cabeçalho */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">Calendário Editorial</h1>
-          <p className="text-sm text-gray-500 mt-1">Maio 2025</p>
-        </div>
-        <button className="bg-blue-600 text-white text-sm px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
-          + Novo post
-        </button>
-      </div>
+      {/* Header */}
+      <header
+        className="sticky top-0 z-20"
+        style={{
+          background: "rgba(10, 21, 32, 0.85)",
+          borderBottom: "1px solid rgba(0, 212, 255, 0.15)",
+          backdropFilter: "blur(20px)",
+        }}
+      >
+        <div className="px-6 py-4 flex items-center justify-between">
+          <div>
+            <div className="flex items-center gap-3">
+              <CalendarDays
+                className="w-6 h-6"
+                style={{ color: "#00D4FF" }}
+              />
 
-      {/* Legenda */}
-      <div className="flex gap-4">
-        <span className="flex items-center gap-2 text-xs text-gray-600">
-          <span className="w-3 h-3 rounded-full bg-green-400"></span> Publicado
-        </span>
-        <span className="flex items-center gap-2 text-xs text-gray-600">
-          <span className="w-3 h-3 rounded-full bg-yellow-400"></span> Agendado
-        </span>
-        <span className="flex items-center gap-2 text-xs text-gray-600">
-          <span className="w-3 h-3 rounded-full bg-gray-400"></span> Rascunho
-        </span>
-      </div>
-
-      {/* Grade do calendário */}
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        
-        {/* Dias da semana */}
-        <div className="grid grid-cols-7 border-b border-gray-200">
-          {dias.map((dia) => (
-            <div key={dia} className="p-3 text-center text-xs font-semibold text-gray-500">
-              {dia}
+              <h1
+                className="text-xl font-semibold"
+                style={{ color: "#E8F4FD" }}
+              >
+                Calendário Editorial
+              </h1>
             </div>
-          ))}
+
+            <p
+              className="mt-1 text-sm"
+              style={{ color: "#7a9ab5" }}
+            >
+              Planeje e organize seus conteúdos com inteligência artificial
+            </p>
+          </div>
+
+          <Button
+            style={{
+              background:
+                "linear-gradient(135deg, #00D4FF 0%, #7B3FE4 100%)",
+              color: "#0D1B2A",
+              fontWeight: 600,
+            }}
+          >
+            <Plus className="w-4 h-4 mr-2" />
+            Novo conteúdo
+          </Button>
         </div>
+      </header>
 
-        {/* Dias do mês */}
-        <div className="grid grid-cols-7">
-          {/* Espaços vazios antes do dia 1 (maio começa na quinta = índice 4) */}
-          {[...Array(4)].map((_, i) => (
-            <div key={`empty-${i}`} className="min-h-24 p-2 border-b border-r border-gray-100 bg-gray-50"></div>
-          ))}
+      {/* Conteúdo */}
+      <main className="relative p-6">
 
-          {/* Dias 1 a 31 */}
-          {[...Array(31)].map((_, i) => {
-            const dia = i + 1;
-            const post = posts[dia as keyof typeof posts];
-            return (
-              <div key={dia} className="min-h-24 p-2 border-b border-r border-gray-100 hover:bg-gray-50 transition-colors">
-                <span className="text-xs font-medium text-gray-700">{dia}</span>
-                {post && (
-                  <div className={`mt-1 p-1 rounded border text-xs ${cores[post.status as keyof typeof cores]}`}>
-                    {post.titulo}
-                  </div>
-                )}
+        {/* Gerador */}
+        <section
+          className="rounded-xl p-6 mb-6"
+          style={{
+            background: "rgba(17, 34, 51, 0.8)",
+            border: "1px solid rgba(0, 212, 255, 0.15)",
+          }}
+        >
+          <div className="flex items-center gap-3 mb-6">
+            <div
+              className="w-10 h-10 rounded-lg flex items-center justify-center"
+              style={{
+                background: "rgba(0, 212, 255, 0.1)",
+                border: "1px solid rgba(0, 212, 255, 0.2)",
+              }}
+            >
+              <Sparkles
+                className="w-5 h-5"
+                style={{ color: "#00D4FF" }}
+              />
+            </div>
+
+            <div>
+              <h2
+                className="text-lg font-semibold"
+                style={{ color: "#E8F4FD" }}
+              >
+                Gerar calendário com IA
+              </h2>
+
+              <p
+                className="text-sm"
+                style={{ color: "#7a9ab5" }}
+              >
+                Defina sua estratégia e deixe a IA montar seu planejamento.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            {/* Objetivo */}
+            <div>
+              <label
+                className="block text-xs font-medium mb-2"
+                style={{ color: "#00D4FF" }}
+              >
+                OBJETIVO DO MÊS
+              </label>
+
+              <select
+                className="w-full rounded-lg px-3 py-3 outline-none"
+                style={{
+                  background: "#1a2e44",
+                  border: "1px solid rgba(0, 212, 255, 0.2)",
+                  color: "#E8F4FD",
+                }}
+              >
+                <option>Lançamento de produto</option>
+                <option>Gerar leads</option>
+                <option>Aumentar autoridade</option>
+                <option>Aumentar engajamento</option>
+              </select>
+            </div>
+
+            {/* Público */}
+            <div>
+              <label
+                className="block text-xs font-medium mb-2"
+                style={{ color: "#00D4FF" }}
+              >
+                PÚBLICO-ALVO
+              </label>
+
+              <input
+                type="text"
+                placeholder="Ex: Gestores de TI"
+                className="w-full rounded-lg px-3 py-3 outline-none placeholder:text-[#526f87]"
+                style={{
+                  background: "#1a2e44",
+                  border: "1px solid rgba(0, 212, 255, 0.2)",
+                  color: "#E8F4FD",
+                }}
+              />
+            </div>
+
+            {/* Frequência */}
+            <div>
+              <label
+                className="block text-xs font-medium mb-2"
+                style={{ color: "#00D4FF" }}
+              >
+                FREQUÊNCIA
+              </label>
+
+              <select
+                className="w-full rounded-lg px-3 py-3 outline-none"
+                style={{
+                  background: "#1a2e44",
+                  border: "1px solid rgba(0, 212, 255, 0.2)",
+                  color: "#E8F4FD",
+                }}
+              >
+                <option>2x por semana</option>
+                <option>3x por semana</option>
+                <option>5x por semana</option>
+                <option>Todos os dias</option>
+              </select>
+            </div>
+
+            {/* Plataformas */}
+            <div>
+              <label
+                className="block text-xs font-medium mb-2"
+                style={{ color: "#00D4FF" }}
+              >
+                PLATAFORMAS
+              </label>
+
+              <div className="flex gap-2">
+                <button
+                  className="flex-1 rounded-lg px-3 py-3 flex items-center justify-center gap-2"
+                  style={{
+                    background: "rgba(199, 36, 177, 0.1)",
+                    border: "1px solid rgba(199, 36, 177, 0.3)",
+                    color: "#E8F4FD",
+                  }}
+                >
+                  <Camera className="w-4 h-4" />
+                  Câmera
+                </button>
+
+                <button
+                  className="flex-1 rounded-lg px-3 py-3 flex items-center justify-center gap-2"
+                  style={{
+                    background: "rgba(0, 212, 255, 0.1)",
+                    border: "1px solid rgba(0, 212, 255, 0.3)",
+                    color: "#E8F4FD",
+                  }}
+                >
+                  <BriefcaseBusiness className="w-4 h-4" />
+                  LinkedIn
+                </button>
+
+                <button
+                  className="flex-1 rounded-lg px-3 py-3 flex items-center justify-center gap-2"
+                  style={{
+                    background: "rgba(123, 63, 228, 0.1)",
+                    border: "1px solid rgba(123, 63, 228, 0.3)",
+                    color: "#E8F4FD",
+                  }}
+                >
+                  <Music2 className="w-4 h-4" />
+                  TikTok
+                </button>
               </div>
-            );
-          })}
-        </div>
-      </div>
+            </div>
+          </div>
+
+          <div className="mt-5 flex justify-end">
+            <Button
+              style={{
+                background:
+                  "linear-gradient(135deg, #00D4FF, #7B3FE4)",
+                color: "#0D1B2A",
+                fontWeight: 600,
+                boxShadow: "0 0 20px rgba(0, 212, 255, 0.2)",
+              }}
+            >
+              <Sparkles className="w-4 h-4 mr-2" />
+              Gerar calendário
+            </Button>
+          </div>
+        </section>
+
+        {/* Calendário */}
+        <section
+          className="rounded-xl overflow-hidden"
+          style={{
+            background: "rgba(17, 34, 51, 0.8)",
+            border: "1px solid rgba(0, 212, 255, 0.15)",
+          }}
+        >
+          <div
+            className="px-6 py-4 flex items-center justify-between"
+            style={{
+              borderBottom: "1px solid rgba(0, 212, 255, 0.1)",
+            }}
+          >
+            <div>
+              <h2
+                className="text-lg font-semibold"
+                style={{ color: "#E8F4FD" }}
+              >
+                Conteúdos planejados
+              </h2>
+
+              <p
+                className="text-sm mt-1"
+                style={{ color: "#7a9ab5" }}
+              >
+                Abril · Calendário editorial
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Clock
+                className="w-4 h-4"
+                style={{ color: "#7a9ab5" }}
+              />
+
+              <span
+                className="text-sm"
+                style={{ color: "#7a9ab5" }}
+              >
+                3 conteúdos
+              </span>
+            </div>
+          </div>
+
+          {/* Tabela */}
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr
+                  style={{
+                    borderBottom:
+                      "1px solid rgba(0, 212, 255, 0.1)",
+                  }}
+                >
+                  <th className="text-left px-6 py-4 text-xs font-medium"
+                    style={{ color: "#526f87" }}>
+                    DATA
+                  </th>
+
+                  <th className="text-left px-6 py-4 text-xs font-medium"
+                    style={{ color: "#526f87" }}>
+                    PLATAFORMA
+                  </th>
+
+                  <th className="text-left px-6 py-4 text-xs font-medium"
+                    style={{ color: "#526f87" }}>
+                    TIPO
+                  </th>
+
+                  <th className="text-left px-6 py-4 text-xs font-medium"
+                    style={{ color: "#526f87" }}>
+                    GANCHO
+                  </th>
+
+                  <th className="text-left px-6 py-4 text-xs font-medium"
+                    style={{ color: "#526f87" }}>
+                    VISUAL
+                  </th>
+
+                  <th className="text-left px-6 py-4 text-xs font-medium"
+                    style={{ color: "#526f87" }}>
+                    STATUS
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {posts.map((post) => (
+                  <tr
+                    key={post.date}
+                    className="transition-colors hover:bg-white/[0.02]"
+                    style={{
+                      borderBottom:
+                        "1px solid rgba(0, 212, 255, 0.07)",
+                    }}
+                  >
+                    <td
+                      className="px-6 py-5 text-sm font-medium whitespace-nowrap"
+                      style={{ color: "#E8F4FD" }}
+                    >
+                      {post.date}
+                    </td>
+
+                    <td
+                      className="px-6 py-5 text-sm"
+                      style={{ color: "#9bb2c5" }}
+                    >
+                      {post.platform}
+                    </td>
+
+                    <td className="px-6 py-5">
+                      <span
+                        className="px-2.5 py-1 rounded-full text-xs"
+                        style={{
+                          background: "rgba(0, 212, 255, 0.08)",
+                          color: "#00D4FF",
+                        }}
+                      >
+                        {post.type}
+                      </span>
+                    </td>
+
+                    <td
+                      className="px-6 py-5 text-sm max-w-xs"
+                      style={{ color: "#E8F4FD" }}
+                    >
+                      {post.hook}
+                    </td>
+
+                    <td
+                      className="px-6 py-5 text-sm max-w-xs"
+                      style={{ color: "#7a9ab5" }}
+                    >
+                      {post.visual}
+                    </td>
+
+                    <td className="px-6 py-5">
+                      <div
+                        className="flex items-center gap-2 text-xs font-medium"
+                        style={{ color: post.statusColor }}
+                      >
+                        {post.status === "Gerado" ? (
+                          <CheckCircle2 className="w-4 h-4" />
+                        ) : post.status === "Pendente" ? (
+                          <Clock className="w-4 h-4" />
+                        ) : (
+                          <Circle className="w-4 h-4" />
+                        )}
+
+                        {post.status}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }

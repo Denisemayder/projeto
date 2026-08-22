@@ -1,7 +1,16 @@
+
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
+import {
+  BarChart3,
+  CalendarDays,
+  FileText,
+  Flame,
+  MessageSquare,
+  Users,
+} from "lucide-react";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -9,9 +18,42 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Social Platform AI",
+  title: "Tavares Data & AI",
   description: "Plataforma inteligente de Social Media com IA",
 };
+
+const menuItems = [
+  {
+    href: "/",
+    label: "Dashboard",
+    icon: BarChart3,
+  },
+  {
+    href: "/calendario",
+    label: "Calendário Editorial",
+    icon: CalendarDays,
+  },
+  {
+    href: "/legendas",
+    label: "Legendas & Hashtags",
+    icon: FileText,
+  },
+  {
+    href: "/tendencias",
+    label: "Tendências",
+    icon: Flame,
+  },
+  {
+    href: "/sentimento",
+    label: "Análise de Sentimento",
+    icon: MessageSquare,
+  },
+  {
+    href: "/comunidade",
+    label: "Comunidade",
+    icon: Users,
+  },
+];
 
 export default function RootLayout({
   children,
@@ -20,51 +62,156 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={`${geist.variable} h-full`}>
-      <body className="min-h-full flex bg-gray-50">
+      <body className="min-h-full">
+        <div className="min-h-screen flex bg-[#0D1B2A]">
 
-        {/* SIDEBAR */}
-        <aside className="w-64 bg-white border-r border-gray-200 flex flex-col min-h-screen">
-          
-          {/* Logo */}
-          <div className="p-6 border-b border-gray-200">
-            <h1 className="text-lg font-bold text-gray-900">Social Platform</h1>
-            <p className="text-xs text-gray-500 mt-1">AI powered</p>
-          </div>
+          {/* SIDEBAR */}
+          <aside
+            className="w-64 shrink-0 min-h-screen flex flex-col"
+            style={{
+              background: "#0a1520",
+              borderRight: "1px solid rgba(0, 212, 255, 0.15)",
+            }}
+          >
+            {/* Logo */}
+            <div
+              className="px-5 py-5"
+              style={{
+                borderBottom: "1px solid rgba(0, 212, 255, 0.15)",
+              }}
+            >
+              <div className="flex items-center gap-3">
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center font-bold"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, #00D4FF, #7B3FE4)",
+                    color: "#0D1B2A",
+                  }}
+                >
+                  T
+                </div>
 
-          {/* Navegação */}
-          <nav className="flex-1 p-4 flex flex-col gap-1">
-            <Link href="/" className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors">
-              📊 Dashboard
-            </Link>
-            <Link href="/calendario" className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors">
-              📅 Calendário Editorial
-            </Link>
-            <Link href="/legendas" className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors">
-              ✨ Legendas & Hashtags
-            </Link>
-            <Link href="/tendencias" className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors">
-              🔥 Tendências
-            </Link>
-            <Link href="/sentimento" className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors">
-              💬 Análise de Sentimento
-            </Link>
-            <Link href="/comunidade" className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-gray-700 hover:bg-gray-100 transition-colors">
-              👥 Comunidade
-            </Link>
-          </nav>
+                <div>
+                  <p
+                    className="font-semibold"
+                    style={{
+                      color: "#E8F4FD",
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    Tavares Data & AI
+                  </p>
 
-          {/* Rodapé da sidebar */}
-          <div className="p-4 border-t border-gray-200">
-            <p className="text-xs text-gray-400">TCC · 2025</p>
-          </div>
+                  <p
+                    style={{
+                      color: "#7a9ab5",
+                      fontSize: "0.65rem",
+                      letterSpacing: "0.08em",
+                      marginTop: "3px",
+                    }}
+                  >
+                    INTELLIGENT SOLUTIONS
+                  </p>
+                </div>
+              </div>
+            </div>
 
-        </aside>
+            {/* Navegação */}
+            <nav className="flex-1 p-4">
+              <p
+                className="px-3 mb-3"
+                style={{
+                  color: "#526f87",
+                  fontSize: "0.65rem",
+                  fontWeight: 600,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                }}
+              >
+                Plataforma
+              </p>
 
-        {/* CONTEÚDO PRINCIPAL */}
-        <main className="flex-1 p-8">
-          {children}
-        </main>
+              <div className="space-y-1">
+                {menuItems.map((item) => {
+                  const Icon = item.icon;
 
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200"
+                      style={{
+                        color: "#9bb2c5",
+                      }}
+                    >
+                      <Icon
+                        className="w-4 h-4 shrink-0 transition-colors"
+                        style={{
+                          color: "#6d8ba3",
+                        }}
+                      />
+
+                      <span className="text-sm">
+                        {item.label}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </nav>
+
+            {/* Rodapé */}
+            <div
+              className="p-4"
+              style={{
+                borderTop: "1px solid rgba(0, 212, 255, 0.15)",
+              }}
+            >
+              <div
+                className="rounded-lg p-3"
+                style={{
+                  background: "rgba(0, 212, 255, 0.04)",
+                  border: "1px solid rgba(0, 212, 255, 0.08)",
+                }}
+              >
+                <div className="flex items-center gap-2 mb-1">
+                  <div
+                    className="w-2 h-2 rounded-full"
+                    style={{
+                      background: "#00FF9F",
+                      boxShadow: "0 0 8px rgba(0, 255, 159, 0.6)",
+                    }}
+                  />
+
+                  <span
+                    style={{
+                      color: "#9bb2c5",
+                      fontSize: "0.7rem",
+                    }}
+                  >
+                    Sistema online
+                  </span>
+                </div>
+
+                <p
+                  style={{
+                    color: "#526f87",
+                    fontSize: "0.65rem",
+                  }}
+                >
+                  Tavares Data & AI
+                </p>
+              </div>
+            </div>
+          </aside>
+
+          {/* CONTEÚDO */}
+          <main className="flex-1 min-w-0">
+            {children}
+          </main>
+
+        </div>
       </body>
     </html>
   );

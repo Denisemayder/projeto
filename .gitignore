@@ -1,0 +1,11 @@
+# Next.js
+frontend/.next/
+frontend/node_modules/
+
+# Backups locais
+frontend-backup/
+frontend/app/*.backup
+
+# Ambiente
+.env
+.env.local
